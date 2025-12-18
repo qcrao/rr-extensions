@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Share Card - Roam Extension</title>
+    <meta name="description" content="Share your Roam Research blocks as beautiful images.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fafafa;
+            --card-bg: #fff;
+            --border: #e5e5e5;
+            --text: #171717;
+            --text-secondary: #525252;
+            --text-muted: #a3a3a3;
+            --tag-bg: #f5f5f5;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0a0a0a;
+                --card-bg: #141414;
+                --border: #262626;
+                --text: #fafafa;
+                --text-secondary: #a3a3a3;
+                --text-muted: #525252;
+                --tag-bg: #1c1c1c;
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 48px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover { color: var(--text); }
+
+        .hero { margin-bottom: 64px; }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .meta span { font-family: 'IBM Plex Mono', monospace; }
+
+        h1 {
+            font-size: clamp(28px, 4vw, 36px);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .desc {
+            color: var(--text-secondary);
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 560px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover { opacity: 0.85; }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover { background: var(--tag-bg); }
+
+        section { margin-bottom: 64px; }
+
+        section h2 {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: var(--card-bg);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gallery-item figcaption {
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .step {
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: var(--card-bg);
+        }
+
+        .step img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .step-content {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .step-number {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .step-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .feature {
+            background: var(--card-bg);
+            padding: 24px;
+        }
+
+        .feature-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .install-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 32px;
+        }
+
+        .install-box h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .install-box p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .install-box code {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--tag-bg);
+            padding: 2px 6px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 40px 20px; }
+            .gallery { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: 1fr; }
+            .features { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back</a>
+
+        <div class="hero">
+            <div class="meta">
+                <span>138 installs</span>
+            </div>
+            <h1>Block Share Card</h1>
+            <p class="desc">Share your Roam blocks as beautiful images, optimized for both mobile and desktop. Perfect for Twitter, WeChat, and other social platforms.</p>
+            <div class="actions">
+                <a href="https://github.com/qcrao/block-share-card" target="_blank" class="btn btn-primary">View Source</a>
+                <a href="https://roamresearch.com" target="_blank" class="btn btn-secondary">Open Roam Depot</a>
+            </div>
+        </div>
+
+        <section>
+            <h2>Output Examples</h2>
+            <div class="gallery">
+                <figure class="gallery-item">
+                    <img src="assets/block-share-card/qcrao-4uDyOJFsn-desktop.png" alt="Desktop">
+                    <figcaption>Desktop optimized</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="assets/block-share-card/qcrao-4uDyOJFsn-mobile.png" alt="Mobile">
+                    <figcaption>Mobile optimized</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>How to Use</h2>
+            <div class="steps">
+                <div class="step">
+                    <img src="assets/block-share-card/step1.jpeg" alt="Step 1">
+                    <div class="step-content">
+                        <div class="step-number">01</div>
+                        <div class="step-title">Select Block</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <img src="assets/block-share-card/step2.jpeg" alt="Step 2">
+                    <div class="step-content">
+                        <div class="step-number">02</div>
+                        <div class="step-title">Choose Format</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <img src="assets/block-share-card/step3.jpeg" alt="Step 3">
+                    <div class="step-content">
+                        <div class="step-number">03</div>
+                        <div class="step-title">Download & Share</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-title">Mobile & Desktop</div>
+                    <div class="feature-desc">Optimized images for different platforms.</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-title">Clean Design</div>
+                    <div class="feature-desc">Professional cards for social sharing.</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-title">One-Click</div>
+                    <div class="feature-desc">Simple right-click menu integration.</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-title">Attribution</div>
+                    <div class="feature-desc">Optional source graph name.</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Installation</h2>
+            <div class="install-box">
+                <h3>Install from Roam Depot</h3>
+                <p>Open Roam Depot in your graph, search for <code>Block Share Card</code> or <code>qcrao</code>, and click Install.</p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

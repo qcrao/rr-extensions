@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roam Extensions by qcrao</title>
+    <meta name="description" content="6 Roam Research extensions to enhance your note-taking experience.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fafafa;
+            --card-bg: #fff;
+            --border: #e5e5e5;
+            --text: #171717;
+            --text-secondary: #525252;
+            --text-muted: #a3a3a3;
+            --accent: #171717;
+            --accent-hover: #404040;
+            --tag-bg: #f5f5f5;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0a0a0a;
+                --card-bg: #141414;
+                --border: #262626;
+                --text: #fafafa;
+                --text-secondary: #a3a3a3;
+                --text-muted: #525252;
+                --accent: #fafafa;
+                --accent-hover: #d4d4d4;
+                --tag-bg: #1c1c1c;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        header {
+            margin-bottom: 80px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 18px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .data-date {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 24px;
+        }
+
+        .extensions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .extension {
+            background: var(--card-bg);
+            padding: 32px;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: background 0.2s;
+        }
+
+        .extension:hover {
+            background: var(--tag-bg);
+        }
+
+        .extension-preview {
+            width: 100%;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            background: var(--bg);
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .extension-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: var(--card-bg);
+            transition: transform 0.2s;
+        }
+
+        .extension:hover .extension-preview img {
+            transform: scale(1.02);
+        }
+
+        .extension-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .extension-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .extension-installs {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .extension-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .extension-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: var(--tag-bg);
+            padding: 4px 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        footer {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .install-guide {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .install-guide h2 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .install-guide p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .install-guide code {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--tag-bg);
+            padding: 2px 6px;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            header {
+                margin-bottom: 60px;
+            }
+
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .stats {
+                gap: 32px;
+            }
+
+            .extensions {
+                grid-template-columns: 1fr;
+            }
+
+            .install-guide {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="logo">qcrao/extensions</div>
+                <nav class="nav-links">
+                    <a href="https://github.com/qcrao" target="_blank">GitHub</a>
+                    <a href="https://twitter.com/AiInfo4" target="_blank">Twitter</a>
+                </nav>
+            </div>
+
+            <h1>Roam Research<br>Extensions</h1>
+            <p class="subtitle">A collection of tools I built to improve my daily workflow in Roam. All free and open source.</p>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">Extensions</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">783</div>
+                    <div class="stat-label">Installs</div>
+                </div>
+            </div>
+            <p class="data-date">Data as of December 18, 2025</p>
+        </header>
+
+        <div class="extensions">
+            <a href="detail-last-year-today.html" class="extension">
+                <div class="extension-preview">
+                    <img src="assets/last-year-today/historical-pages.png" alt="Last Year Today">
+                </div>
+                <div class="extension-header">
+                    <h2 class="extension-title">Last Year Today</h2>
+                    <span class="extension-installs">218</span>
+                </div>
+                <p class="extension-desc">View your notes from exactly one year ago in the sidebar.</p>
+                <div class="extension-tags">
+                    <span class="tag">Reflection</span>
+                    <span class="tag">Journaling</span>
+                </div>
+            </a>
+
+            <a href="detail-card-theme.html" class="extension">
+                <div class="extension-preview">
+                    <img src="assets/card-theme/card-theme.png" alt="Card Theme">
+                </div>
+                <div class="extension-header">
+                    <h2 class="extension-title">Card Theme</h2>
+                    <span class="extension-installs">188</span>
+                </div>
+                <p class="extension-desc">A clean, card-based theme for better visual hierarchy.</p>
+                <div class="extension-tags">
+                    <span class="tag">Theme</span>
+                    <span class="tag">Visual</span>
+                </div>
+            </a>
+
+            <a href="detail-block-share-card.html" class="extension">
+                <div class="extension-preview">
+                    <img src="assets/block-share-card/qcrao-4uDyOJFsn-desktop.png" alt="Block Share Card">
+                </div>
+                <div class="extension-header">
+                    <h2 class="extension-title">Block Share Card</h2>
+                    <span class="extension-installs">138</span>
+                </div>
+                <p class="extension-desc">Share Roam blocks as images for social media.</p>
+                <div class="extension-tags">
+                    <span class="tag">Share</span>
+                    <span class="tag">Export</span>
+                </div>
+            </a>
+
+            <a href="detail-roam-copilot.html" class="extension">
+                <div class="extension-preview">
+                    <img src="assets/copilot/hero.png" alt="Roam Copilot">
+                </div>
+                <div class="extension-header">
+                    <h2 class="extension-title">Roam Copilot</h2>
+                    <span class="extension-installs">121</span>
+                </div>
+                <p class="extension-desc">AI writing assistant integrated into Roam.</p>
+                <div class="extension-tags">
+                    <span class="tag">AI</span>
+                    <span class="tag">Writing</span>
+                </div>
+            </a>
+
+            <a href="detail-learn-english.html" class="extension">
+                <div class="extension-preview">
+                    <img src="assets/learn-english/new_words.jpg" alt="Learn English">
+                </div>
+                <div class="extension-header">
+                    <h2 class="extension-title">Learn English in RR</h2>
+                    <span class="extension-installs">60</span>
+                </div>
+                <p class="extension-desc">Vocabulary memorization with Anki integration.</p>
+                <div class="extension-tags">
+                    <span class="tag">Language</span>
+                    <span class="tag">Learning</span>
+                </div>
+            </a>
+
+            <a href="detail-nicer-code-block.html" class="extension">
+                <div class="extension-preview">
+                    <img src="assets/nicer-code-block/code-block-copy.gif" alt="Nicer Code Block Copy">
+                </div>
+                <div class="extension-header">
+                    <h2 class="extension-title">Nicer Code Block Copy</h2>
+                    <span class="extension-installs">58</span>
+                </div>
+                <p class="extension-desc">One-click code copying with clean formatting.</p>
+                <div class="extension-tags">
+                    <span class="tag">Developer</span>
+                    <span class="tag">Code</span>
+                </div>
+            </a>
+        </div>
+
+        <footer>
+            <div class="install-guide">
+                <div>
+                    <h2>Installation</h2>
+                    <p>Open Roam Depot in your graph, search for <code>qcrao</code>, and install any extension you need.</p>
+                </div>
+                <div>
+                    <h2>Open Source</h2>
+                    <p>All extensions are MIT licensed. Contributions and feedback welcome on GitHub.</p>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://github.com/qcrao" target="_blank">GitHub</a>
+                <a href="https://twitter.com/AiInfo4" target="_blank">Twitter</a>
+                <a href="https://roamresearch.com" target="_blank">Roam Research</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
